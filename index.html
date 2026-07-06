@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zayesh/fx Pro Analytics v4.2</title>
+<style>
+    :root {
+        --bg-main: #0b0f19;
+        --bg-card: #131a2c;
+        --bg-input: #1e293b;
+        --text-main: #f8fafc;
+        --text-muted: #94a3b8;
+        --neon-blue: #00f0ff;
+        --neon-green: #10b981;
+        --neon-red: #ef4444;
+        --border-color: #24324d;
+    }
+
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background-color: var(--bg-main);
+        color: var(--text-main);
+        margin: 0;
+        padding-bottom: 60px;
+    }
+
+    header {
+        background: linear-gradient(180deg, #111827 0%, var(--bg-card) 100%);
+        text-align: center;
+        padding: 30px 20px;
+        border-bottom: 2px solid var(--border-color);
+        box-shadow: 0 4px 25px rgba(0, 0, 0, 0.5);
+    }
+
+    header h1 {
+        margin: 0;
+        color: var(--neon-blue);
+        font-size: 34px;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        text-shadow: 0 0 15px rgba(0, 240, 255, 0.4);
+    }
+
+    header p {
+        margin: 10px 0 0 0;
+        color: var(--text-muted);
+        font-size: 14px;
+    }
+
+    .container {
+        width: 96%;
+        max-width: 1650px;
+        margin: 30px auto;
+    }
+
+    .account-setup-box {
+        background: var(--bg-card);
+        padding: 20px;
+        border-radius: 14px;
+        border: 1px solid var(--border-color);
+        margin-bottom: 25px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .account-setup-box div {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .account-setup-box input {
+        width: 180px;
+        margin: 0;
+    }
+
+    .analytics-row {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 20px;
+        margin-bottom: 35px;
+    }
+
+    .analytic-card {
+        background: var(--bg-card);
+        padding: 22px;
+        border-radius: 14px;
+        border: 1px solid var(--border-color);
+        text-align: center;
+        box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+    }
+
+    .analytic-card h3 {
+        margin: 0 0 14px 0;
+        font-size: 12px;
+        color: var(--text-muted);
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+    }
+
+    .analytic-card p {
+        margin: 0;
+        font-size: 28px;
+        font-weight: bold;
+    }
+
+    .main-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    @media(min-width: 1200px) {
+        .main-grid { grid-template-columns: 440px 1fr; }
+    }
+
+    form {
+        background: var(--bg-card);
+        padding: 25px;
+        border-radius: 14px;
+        border: 1px solid var(--border-color);
+        height: fit-content;
+        box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+    }
+
+    .form-section-title {
+        font-size: 13px;
+        color: var(--neon-blue);
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin: 20px 0 10px 0;
+        padding-bottom: 5px;
+        border-bottom: 1px solid var(--border-color);
+    }
+
+    .form-section-title:first-of-type { margin-top: 0; }
+
+    label {
+        display: block;
+        margin-top: 12px;
+        font-size: 11px;
+        color: var(--text-muted);
+        text-transform: uppercase;
+        font-weight: bold;
+    }
+
+    input, select, textarea {
+        width: 100%;
+        padding: 11px;
+        margin: 5px 0 10px 0;
+        background: var(--bg-input);
+        border: 1px solid var(--border-color);
+        color: var(--text-main);
+        border-radius: 8px;
+        box-sizing: border-box;
+        font-size: 14px;
+    }
+
+    input:focus, select:focus, textarea:focus {
+        outline: none;
+        border-color: var(--neon-blue);
+    }
+
+    input[type="file"] {
+        padding: 8px;
+        background: rgba(30, 41, 59, 0.5);
+        cursor: pointer;
+    }
+
+    .trade-input-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin-bottom: 5px;
+    }
+
+    button.submit-btn {
+        background: linear-gradient(90deg, var(--neon-blue), #38bdf8);
+        color: #0b0f19;
+        padding: 15px;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: bold;
+        font-size: 15px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        transition: all 0.2s;
+        width: 100%;
+        margin-top: 20px;
+    }
+
+    button.submit-btn:hover {
+        box-shadow: 0 0 18px rgba(0, 240, 255, 0.4);
+    }
+
+    .download-btn {
+        background: transparent;
+        color: #f59e0b;
+        border: 1px solid #f59e0b;
+        padding: 10px 20px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: bold;
+        font-size: 13px;
+        margin-bottom: 15px;
+        display: inline-block;
+    }
+
+    .download-btn:hover {
+        background: #f59e0b;
+        color: #0b0f19;
+    }
+
+    .table-container {
+        background: var(--bg-card);
+        padding: 25px;
+        border-radius: 14px;
+        border: 1px solid var(--border-color);
+        overflow-x: auto;
+        box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    th, td {
+        border-bottom: 1px solid var(--border-color);
+        padding: 14px;
+        text-align: center;
+        font-size: 13px;
+    }
+
+    th {
+        background-color: rgba(30, 41, 59, 0.5);
+        color: var(--neon-blue);
+        font-weight: 600;
+        text-transform: uppercase;
+        font-size: 11px;
+        letter-spacing: 0.5px;
+    }
+
+    .badge {
+        padding: 4px 8px;
+        border-radius: 5px;
+        font-weight: bold;
+        font-size: 11px;
+        text-transform: uppercase;
+        display: inline-block;
+    }
+    .badge-buy { background: rgba(16, 185, 129, 0.15); color: var(--neon-green); border: 1px solid rgba(16, 185, 129, 0.3); }
+    .badge-sell { background: rgba(239, 68, 68, 0.15); color: var(--neon-red); border: 1px solid rgba(239, 68, 68, 0.3); }
+    .badge-session { background: rgba(0, 240, 255, 0.1); color: var(--neon-blue); border: 1px solid rgba(0, 240, 255, 0.25); }
+    
+    .result-win { color: var(--neon-green); font-weight: bold; }
+    .result-loss { color: var(--neon-red); font-weight: bold; }
+    .result-be { color: var(--text-muted); font-weight: bold; }
+
+    .inner-trade-box {
+        font-size: 11px;
+        text-align: left;
+        line-height: 1.5;
+        border-left: 2px solid var(--border-color);
+        padding-left: 6px;
+        margin: 4px 0;
+    }
+
+    .screenshot-link {
+        color: var(--neon-blue);
+        text-decoration: none;
+        font-weight: bold;
+        font-size: 12px;
+        cursor: pointer;
+    }
+    .screenshot-link:hover { text-decoration: underline; }
+
+    .action-btn {
+        background: transparent; color: var(--text-muted); border: 1px solid var(--border-color);
+        padding: 4px 8px; border-radius: 6px; cursor: pointer; font-size: 11px; margin: 2px;
+    }
+    .edit-btn:hover { background: #f59e0b; color: white; border-color: #f59e0b; }
+    .delete-btn:hover { background: var(--neon-red); color: white; border-color: var(--neon-red); }
+
+    /* Lightbox for Images */
+    .lightbox {
+        display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+        background: rgba(0,0,0,0.9); z-index: 9999; justify-content: center; align-items: center;
+    }
+    .lightbox img { max-width: 90%; max-height: 85%; border: 3px solid var(--border-color); border-radius: 8px; }
+    .lightbox-close { position: absolute; top: 20px; right: 30px; color: white; font-size: 35px; cursor: pointer; }
+</style>
+</head>
+<body>
+
+<header>
+    <h1>Zayesh/fx Pro Analytics</h1>
+    <p>Live % Growth Matrix & Multi-Target Execution Suite</p>
+</header>
+
+<div class="container">
+    
+    <div class="account-setup-box">
+        <div>
+            <label style="margin:0; font-size:14px; color:var(--neon-blue);">Set Current Account Capital:</label>
+            <input type="number" id="baseCapitalInput" placeholder="e.g., 3000" onchange="updateBaseCapital(this.value)">
+        </div>
+        <div style="font-size: 16px; font-weight: bold;">
+            Initial Setup Capital: <span id="displayBaseCapital" style="color:var(--text-muted); margin-left:5px;">$0.00</span>
+        </div>
+    </div>
+
+    <div class="analytics-row">
+        <div class="analytic-card" style="border-color: var(--neon-blue); background: linear-gradient(145deg, #131a2c, #0f1524);">
+            <h3>Current Account Balance</h3>
+            <p id="liveAccountBalance" style="color: #ffffff; text-shadow: 0 0 10px rgba(255,255,255,0.2);">$0.00</p>
+        </div>
+        <div class="analytic-card">
+            <h3>Total Accumulated % Growth</h3>
+            <p id="totalPercentGrowth" style="color: var(--neon-green); font-size:24px;">0.00%</p>
+        </div>
+        <div class="analytic-card">
+            <h3>Net Cash Return</h3>
+            <p id="totalProfitLoss" style="color: var(--neon-green); font-size:24px;">$0.00</p>
+        </div>
+        <div class="analytic-card">
+            <h3>Execution Win Rate</h3>
+            <p id="winRate" style="color: var(--neon-green); font-size:24px;">0%</p>
+        </div>
+    </div>
+
+    <button class="download-btn" onclick="downloadCSV()">📊 Export Excel Report (.CSV)</button>
+
+    <div class="main-grid">
+        <form id="proTradeForm">
+            <!-- Hidden input to track if editing -->
+            <input type="hidden" id="editingIndex" value="">
+
+            <div class="form-section-title">1. Context & Environment</div>
+            
+            <div class="trade-input-row">
+                <div>
+                    <label for="date">Setup Date</label>
+                    <input type="date" id="date">
+                </div>
+                <div>
+                    <label for="session">Market Session</label>
+                    <select id="session">
+                        <option value="London">London 🇬🇧</option>
+                        <option value="New York">New York 🇺🇸</option>
+                        <option value="Asian">Asian 🇯🇵</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="trade-input-row">
+                <div>
+                    <label for="pair">Trading Asset</label>
+                    <select id="pair">
+                        <option>XAUUSD</option><option>EURUSD</option><option>GBPUSD</option><option>USDJPY</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="direction">Direction</label>
+                    <select id="direction">
+                        <option value="Buy">Buy</option><option value="Sell">Sell</option>
+                    </select>
+                </div>
+            </div>
+
+            <label for="entryArea">Behavioral Zone / Area</label>
+            <input type="text" id="entryArea" placeholder="e.g., H4 Order Block / Apex Zone">
+
+            <div class="trade-input-row">
+                <div>
+                    <label for="setupType">Strategy Setup</label>
+                    <select id="setupType">
+                        <option value="Apex">Apex (Manipulation)</option>
+                        <option value="QM">QM (Quasimodo)</option>
+                        <option value="Gap Fill">Gap Fill</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="feeling">Psychology Mindset</label>
+                    <select id="feeling">
+                        <option value="🧘‍♂️ Disciplined">🧘‍♂️ Disciplined</option>
+                        <option value="🤑 Greed Triggered">🤑 Greed Triggered</option>
+                        <option value="😨 Fearful">😨 Fearful</option>
+                        <option value="🏃‍♂️ FOMO Mode">🏃‍♂️ FOMO Mode</option>
+                        <option value="🤬 Revenge Mode">🤬 Revenge Mode</option>
+                    </select>
+                </div>
+            </div>
+
+            <label style="color: var(--neon-blue);">Upload Chart Screenshot (Direct Image)</label>
+            <input type="file" id="chartFile" accept="image/*">
+            <input type="hidden" id="chartImgData" value="">
+
+            <div class="form-section-title">2. Sub-Trade Metrics & Financial Result</div>
+            
+            <label>Trade 1 Parameters (Primary)</label>
+            <div class="trade-input-row">
+                <input type="number" id="t1Pips" placeholder="Pips">
+                <select id="t1Result">
+                    <option value="Win">Win</option><option value="Loss">Loss</option><option value="BE">BE</option>
+                </select>
+            </div>
+
+            <label>Trade 2 Parameters</label>
+            <div class="trade-input-row">
+                <input type="number" id="t2Pips" placeholder="Pips">
+                <select id="t2Result">
+                    <option value="None">Not Executed</option><option value="Win">Win</option><option value="Loss">Loss</option><option value="BE">BE</option>
+                </select>
+            </div>
+
+            <label>Trade 3 Parameters</label>
+            <div class="trade-input-row">
+                <input type="number" id="t3Pips" placeholder="Pips">
+                <select id="t3Result">
+                    <option value="None">Not Executed</option><option value="Win">Win</option><option value="Loss">Loss</option><option value="BE">BE</option>
+                </select>
+            </div>
+
+            <label>Trade 4 Parameters</label>
+            <div class="trade-input-row">
+                <input type="number" id="t4Pips" placeholder="Pips">
+                <select id="t4Result">
+                    <option value="None">Not Executed</option><option value="Win">Win</option><option value="Loss">Loss</option><option value="BE">BE</option>
+                </select>
+            </div>
+
+            <label for="monetaryResult" style="color:var(--neon-blue);">Net Cash Return ($ Amount or Cents)</label>
+            <input type="number" step="0.01" id="monetaryResult" placeholder="e.g., 45.00 or -15.20">
+
+            <label for="notes">Strategic Notes</label>
+            <textarea id="notes" rows="2" placeholder="Slippages, spreads or emotional states..."></textarea>
+
+            <button type="submit" class="submit-btn" id="submitBtn">Commit Framework</button>
+        </form>
+
+        <div class="table-container">
+            <h2 style="margin-top:0; font-size:17px; color:var(--neon-blue);">Strategic Ledger Overview</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Date / Session</th>
+                        <th>Asset</th>
+                        <th>Type</th>
+                        <th>Setup Specs</th>
+                        <th>Mindset</th>
+                        <th>Executions</th>
+                        <th>Net Financials</th>
+                        <th>Trade % Shift</th>
+                        <th>Chart</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="matrixBody"></tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- Image Lightbox Container -->
+<div id="imageLightbox" class="lightbox">
+    <span class="lightbox-close" onclick="closeLightbox()">&times;</span>
+    <img id="lightboxImg" src="" alt="Chart Screenshot">
+</div>
+
+<script>
+    const form = document.getElementById("proTradeForm");
+    const matrixBody = document.getElementById("matrixBody");
+    const chartFileInput = document.getElementById("chartFile");
+    const chartImgDataInput = document.getElementById("chartImgData");
+
+    let advancedLogs = JSON.parse(localStorage.getItem("zayesh_pro_v4_logs")) || [];
+    let baseCapital = parseFloat(localStorage.getItem("zayesh_pro_v4_base_capital")) || 0;
+
+    // Convert local file to base64 data string
+    chartFileInput.addEventListener("change", function() {
+        const file = this.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                chartImgDataInput.value = e.target.result;
+            }
+            reader.readAsDataURL(file);
+        }
+    });
+
+    if(baseCapital > 0) {
+        document.getElementById("baseCapitalInput").value = baseCapital;
+        document.getElementById("displayBaseCapital").innerText = `$${baseCapital.toFixed(2)}`;
+    }
+
+    function updateBaseCapital(val) {
+        baseCapital = parseFloat(val) || 0;
+        localStorage.setItem("zayesh_pro_v4_base_capital", baseCapital);
+        document.getElementById("displayBaseCapital").innerText = `$${baseCapital.toFixed(2)}`;
+        calculateAndRender();
+    }
+
+    function calculateAndRender() {
+        let currentRunningBalance = baseCapital;
+        let totalWinsCount = 0;
+        let totalExecutedSubTrades = 0;
+        let totalNetCashResult = 0;
+
+        advancedLogs.forEach(log => {
+            let cashChange = parseFloat(log.monetaryResult || 0);
+            totalNetCashResult += cashChange;
+
+            let tradePercentShift = 0;
+            if (currentRunningBalance > 0) {
+                tradePercentShift = (cashChange / currentRunningBalance) * 100;
+            } else if (baseCapital > 0) {
+                tradePercentShift = (cashChange / baseCapital) * 100;
+            }
+
+            log.calculatedPercentShift = tradePercentShift;
+            currentRunningBalance += cashChange;
+
+            if (log.executions) {
+                log.executions.forEach(ex => {
+                    totalExecutedSubTrades++;
+                    if(ex.result === "Win") totalWinsCount++;
+                });
+            }
+        });
+
+        localStorage.setItem("zayesh_pro_v4_logs", JSON.stringify(advancedLogs));
+
+        document.getElementById("liveAccountBalance").innerText = `$${currentRunningBalance.toFixed(2)}`;
+        
+        const cashCard = document.getElementById("totalProfitLoss");
+        cashCard.innerText = `${totalNetCashResult >= 0 ? '+$' : '-$'}${Math.abs(totalNetCashResult).toFixed(2)}`;
+        cashCard.style.color = totalNetCashResult >= 0 ? "var(--neon-green)" : "var(--neon-red)";
+
+        let totalPercentOverall = 0;
+        if (baseCapital > 0) {
+            totalPercentOverall = (totalNetCashResult / baseCapital) * 100;
+        }
+        const pctCard = document.getElementById("totalPercentGrowth");
+        pctCard.innerText = `${totalPercentOverall >= 0 ? '+' : ''}${totalPercentOverall.toFixed(2)}%`;
+        pctCard.style.color = totalPercentOverall >= 0 ? "var(--neon-green)" : "var(--neon-red)";
+
+        const ideaWinRate = ((totalWinsCount / totalExecutedSubTrades) * 100).toFixed(0);
+        document.getElementById("winRate").innerText = `${isNaN(ideaWinRate) ? 0 : ideaWinRate}%`;
+
+        matrixBody.innerHTML = "";
+        const displayLogs = [...advancedLogs].reverse();
+
+        displayLogs.forEach((log, index) => {
+            const actualIndex = advancedLogs.length - 1 - index;
+            const dirClass = log.direction === "Buy" ? "badge-buy" : "badge-sell";
+            
+            let executionHtml = "";
+            if (log.executions) {
+                log.executions.forEach((ex, i) => {
+                    let resClass = "result-be";
+                    if(ex.result === "Win") resClass = "result-win";
+                    if(ex.result === "Loss") resClass = "result-loss";
+                    executionHtml += `<div class="inner-trade-box"><strong>T${i+1}:</strong> ${ex.pips || 0}p (<span class="${resClass}">${ex.result}</span>)</div>`;
+                });
+            }
+
+            const currentCash = parseFloat(log.monetaryResult || 0);
+            const shiftPct = log.calculatedPercentShift || 0;
+            
+            let chartLinkHtml = `<span style="color:var(--text-muted)">-</span>`;
+            if (log.chartImgData) {
+                chartLinkHtml = `<span class="screenshot-link" onclick="openLightbox('${actualIndex}')">🖼️ View</span>`;
+            }
+            
+            let displayDate = log.date ? log.date : "N/A";
+
+            const row = `
+                <tr>
+                    <td>
+                        <span style="font-size:12px;">${displayDate}</span><br>
+                        <span class="badge badge-session" style="font-size:10px; padding:2px 5px; margin-top:3px;">${log.session}</span>
+                    </td>
+                    <td><strong>${log.pair}</strong></td>
+                    <td><span class="badge ${dirClass}">${log.direction}</span></td>
+                    <td style="text-align:left;">
+                        <span style="color:var(--neon-blue); font-size:12px; font-weight:bold;">${log.setupType}</span><br>
+                        <span style="color:var(--text-muted); font-size:11px;">${log.entryArea || '-'}</span>
+                    </td>
+                    <td style="font-size:12px;">${log.feeling}</td>
+                    <td>${executionHtml || '-'}</td>
+                    <td style="font-weight:bold; font-size:14px; color:${currentCash >= 0 ? 'var(--neon-green)' : 'var(--neon-red)'}">
+                        ${currentCash >= 0 ? '+$' : '-$'}${Math.abs(currentCash).toFixed(2)}
+                    </td>
+                    <td style="font-weight:bold; font-size:14px; color:${shiftPct >= 0 ? 'var(--neon-green)' : 'var(--neon-red)'}">
+                        ${shiftPct >= 0 ? '+' : ''}${shiftPct.toFixed(2)}%
+                    </td>
+                    <td>${chartLinkHtml}</td>
+                    <td>
+                        <button class="action-btn edit-btn" onclick="editLog(${actualIndex})">Edit</button>
+                        <button class="action-btn delete-btn" onclick="deleteLog(${actualIndex})">Delete</button>
+                    </td>
+                </tr>
+            `;
+            matrixBody.innerHTML += row;
+        });
+    }
+
+    form.addEventListener("submit", function(e) {
+        e.preventDefault();
+
+        let executions = [];
+        let t1P = document.getElementById("t1Pips").value || "0";
+        executions.push({ pips: t1P, result: document.getElementById("t1Result").value });
+        
+        if(document.getElementById("t2Pips").value && document.getElementById("t2Result").value !== "None") {
+            executions.push({ pips: document.getElementById("t2Pips").value, result: document.getElementById("t2Result").value });
+        }
+        if(document.getElementById("t3Pips").value && document.getElementById("t3Result").value !== "None") {
+            executions.push({ pips: document.getElementById("t3Pips").value, result: document.getElementById("t3Result").value });
+        }
+        if(document.getElementById("t4Pips").value && document.getElementById("t4Result").value !== "None") {
+            executions.push({ pips: document.getElementById("t4Pips").value, result: document.getElementById("t4Result").value });
+        }
+
+        const editIndex = document.getElementById("editingIndex").value;
+
+        const newLog = {
+            date: document.getElementById("date").value,
+            session: document.getElementById("session").value,
+            pair: document.getElementById("pair").value,
+            direction: document.getElementById("direction").value,
+            entryArea: document.getElementById("entryArea").value,
+            setupType: document.getElementById("setupType").value,
+            feeling: document.getElementById("feeling").value,
+            chartImgData: chartImgDataInput.value, // Holds base64 photo
+            monetaryResult: document.getElementById("monetaryResult").value || "0",
+            executions: executions,
+            notes: document.getElementById("notes").value
+        };
+
+        if (editIndex !== "") {
+            // Overwrite existing instead of push
+            advancedLogs[parseInt(editIndex)] = newLog;
+            document.getElementById("editingIndex").value = "";
+            document.getElementById("submitBtn").innerText = "Commit Framework";
+            document.getElementById("submitBtn").style.background = "linear-gradient(90deg, var(--neon-blue), #38bdf8)";
+        } else {
+            advancedLogs.push(newLog);
+        }
+
+        calculateAndRender();
+        form.reset();
+        chartImgDataInput.value = "";
+    });
+
+    function editLog(index) {
+        const log = advancedLogs[index];
+        
+        document.getElementById("editingIndex").value = index;
+        document.getElementById("date").value = log.date;
+        document.getElementById("session").value = log.session;
+        document.getElementById("pair").value = log.pair;
+        document.getElementById("direction").value = log.direction;
+        document.getElementById("entryArea").value = log.entryArea;
+        document.getElementById("setupType").value = log.setupType;
+        document.getElementById("feeling").value = log.feeling;
+        document.getElementById("monetaryResult").value = log.monetaryResult;
+        document.getElementById("notes").value = log.notes;
+        chartImgDataInput.value = log.chartImgData || "";
+
+        // Fill up sub trades if they exist
+        if (log.executions[0]) { document.getElementById("t1Pips").value = log.executions[0].pips; document.getElementById("t1Result").value = log.executions[0].result; }
+        if (log.executions[1]) { document.getElementById("t2Pips").value = log.executions[1].pips; document.getElementById("t2Result").value = log.executions[1].result; } else { document.getElementById("t2Pips").value = ""; document.getElementById("t2Result").value = "None"; }
+        if (log.executions[2]) { document.getElementById("t3Pips").value = log.executions[2].pips; document.getElementById("t3Result").value = log.executions[2].result; } else { document.getElementById("t3Pips").value = ""; document.getElementById("t3Result").value = "None"; }
+        if (log.executions[3]) { document.getElementById("t4Pips").value = log.executions[3].pips; document.getElementById("t4Result").value = log.executions[3].result; } else { document.getElementById("t4Pips").value = ""; document.getElementById("t4Result").value = "None"; }
+
+        // Change button to show active edit mode
+        const sBtn = document.getElementById("submitBtn");
+        sBtn.innerText = "Update Framework Matrix";
+        sBtn.style.background = "linear-gradient(90deg, #f59e0b, #d97706)";
+        
+        // Scroll back to form smoothly
+        form.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function deleteLog(index) {
+        if(confirm("Are you sure you want to discard this execution map?")) {
+            advancedLogs.splice(index, 1);
+            calculateAndRender();
+        }
+    }
+
+    function openLightbox(index) {
+        const log = advancedLogs[index];
+        if (log && log.chartImgData) {
+            document.getElementById("lightboxImg").src = log.chartImgData;
+            document.getElementById("imageLightbox").style.display = "flex";
+        }
+    }
+
+    function closeLightbox() {
+        document.getElementById("imageLightbox").style.display = "none";
+    }
+
+    function downloadCSV() {
+        let csvContent = "data:text/csv;charset=utf-8,Date,Session,Pair,Direction,Setup,Zone,Mindset,Net Cash ($),Trade Growth (%)\n";
+        advancedLogs.forEach(log => {
+            let pct = log.calculatedPercentShift ? log.calculatedPercentShift.toFixed(2) : 0;
+            csvContent += `${log.date || ''},${log.session},${log.pair},${log.direction},${log.setupType},${log.entryArea || ''},${log.feeling},${log.monetaryResult},${pct}%\n`;
+        });
+        const encodedUri = encodeURI(csvContent);
+        const link = document.createElement("a");
+        link.setAttribute("href", encodedUri);
+        link.setAttribute("download", "Zayesh_FX_Pro_V4.2_Report.csv");
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+    }
+
+    calculateAndRender();
+</script>
+</body>
+</html>
